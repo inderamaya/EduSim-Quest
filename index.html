@@ -8,149 +8,376 @@
 </head>
 <body>
 
-  <main class="app">
+  <div class="app">
+    <!-- Sound Placeholders -->
+    <audio id="snd-start"></audio>
+    <audio id="snd-correct"></audio>
+    <audio id="snd-wrong"></audio>
+    <audio id="snd-complete"></audio>
 
-    <!-- SCREEN 1: COVER -->
+    <!-- SLIDE 1: COVER -->
     <section class="screen active" id="cover">
-      <div class="hero-card">
-        <h1>EduSim Quest</h1>
-        <h2>Misi Bijak Wang</h2>
-        <p>Bantu avatar mengurus RM20 untuk satu hari persekolahan.</p>
-        <button onclick="goTo('avatar')">Mula Misi</button>
+      <h1>EduSim Quest: Misi Bijak Wang</h1>
+      <p>Tugasan 2: Menghasilkan Produk Digital Individu</p>
+      <div class="btn-container">
+        <button onclick="playStart(); goTo('intro')">Mula Misi</button>
       </div>
     </section>
 
-    <!-- SCREEN 2: AVATAR -->
+    <!-- SLIDE 2: PENGENALAN MISI -->
+    <section class="screen" id="intro">
+      <h2>Pengenalan Misi</h2>
+      <p>Selamat datang! Kamu akan menerima RM20 untuk hari ini. Tugasan kamu adalah untuk menguruskan wang ini dengan bijak sepanjang hari di sekolah.</p>
+      <div class="btn-container">
+        <button onclick="goTo('objectives')">Teruskan</button>
+        <button class="back" onclick="goTo('cover')">Kembali</button>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: OBJEKTIF PEMBELAJARAN -->
+    <section class="screen" id="objectives">
+      <h2>Objektif Pembelajaran</h2>
+      <ul style="text-align: left; font-size: 1.2rem;">
+        <li>Membezakan antara keperluan dan kehendak.</li>
+        <li>Membandingkan harga barangan.</li>
+        <li>Mengira jumlah perbelanjaan dan baki wang.</li>
+        <li>Membuat keputusan kewangan yang bijak.</li>
+        <li>Memberi justifikasi terhadap pilihan yang dibuat.</li>
+      </ul>
+      <div class="btn-container">
+        <button onclick="goTo('instructions')">Teruskan</button>
+        <button class="back" onclick="goTo('intro')">Kembali</button>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: CARA BERMAIN -->
+    <section class="screen" id="instructions">
+      <h2>Cara Bermain</h2>
+      <p>1. Pilih avatar kamu.<br>
+         2. Selesaikan misi di setiap lokasi pada peta.<br>
+         3. Klik pada jawapan yang betul.<br>
+         4. Kira perbelanjaan kamu.<br>
+         5. Kumpul lencana untuk menjadi Pakar Wang!</p>
+      <div class="btn-container">
+        <button onclick="goTo('avatar')">Teruskan</button>
+        <button class="back" onclick="goTo('objectives')">Kembali</button>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: PILIH AVATAR -->
     <section class="screen" id="avatar">
       <h2>Pilih Avatar Kamu</h2>
       <div class="avatar-grid">
-        <button onclick="selectAvatar('Aiman')">Aiman</button>
-        <button onclick="selectAvatar('Sara')">Sara</button>
-        <button onclick="selectAvatar('Danish')">Danish</button>
+        <div class="avatar-card" onclick="selectAvatar('Aiman')">
+          <div style="font-size: 4rem;">👦</div>
+          <h3>Aiman</h3>
+          <button class="secondary">Pilih</button>
+        </div>
+        <div class="avatar-card" onclick="selectAvatar('Sara')">
+          <div style="font-size: 4rem;">👧</div>
+          <h3>Sara</h3>
+          <button class="secondary">Pilih</button>
+        </div>
+        <div class="avatar-card" onclick="selectAvatar('Danish')">
+          <div style="font-size: 4rem;">🧒</div>
+          <h3>Danish</h3>
+          <button class="secondary">Pilih</button>
+        </div>
       </div>
-      <button class="back" onclick="goTo('cover')">Kembali</button>
     </section>
 
-    <!-- SCREEN 3: MAP -->
+    <!-- SLIDE 6: PETA MISI -->
     <section class="screen" id="map">
+      <div class="money-dashboard">Baki: RM<span id="balance">20</span></div>
       <h2>Peta Misi</h2>
-      <p id="avatarName"></p>
-      <div class="money-box">Baki Wang: <strong>RM<span id="balance">20</span></strong></div>
+      <p>Klik pada lokasi untuk memulakan misi.</p>
 
-      <div class="mission-grid">
-        <button onclick="goTo('mission1')">🏠 Rumah</button>
-        <button onclick="goTo('mission2')">🍞 Kedai Sarapan</button>
-        <button onclick="goTo('mission3')">🏫 Sekolah</button>
-        <button onclick="goTo('mission4')">🍱 Kantin</button>
-        <button onclick="goTo('mission5')">✏️ Kedai Alat Tulis</button>
-        <button onclick="goTo('mission6')">🎮 Taman Permainan</button>
+      <div class="map-container">
+        <!-- Using simple icons as placeholders for locations -->
+        <div class="map-point" style="top: 20%; left: 10%;" onclick="goTo('mission1')" title="Rumah">🏠</div>
+        <div class="map-point" style="top: 50%; left: 20%;" onclick="goTo('mission2')" title="Kedai Sarapan">🍞</div>
+        <div class="map-point" style="top: 30%; left: 45%;" onclick="goTo('mission3')" title="Sekolah">🏫</div>
+        <div class="map-point" style="top: 60%; left: 55%;" onclick="goTo('mission4')" title="Kantin">🍱</div>
+        <div class="map-point" style="top: 40%; left: 80%;" onclick="goTo('mission5')" title="Kedai Alat Tulis">✏️</div>
+        <div class="map-point" style="top: 75%; left: 85%;" onclick="goTo('mission6')" title="Taman Permainan">⚽</div>
+      </div>
+
+      <div class="btn-container">
+        <button class="secondary" onclick="goTo('ithink')">Misi Khas: i-Think</button>
+        <button class="secondary" onclick="goTo('kbat')">Cabaran KBAT</button>
       </div>
     </section>
 
-    <!-- MISSION 1 -->
+    <!-- SLIDE 7: PETA POKOK I-THINK -->
+    <section class="screen" id="ithink">
+      <h2>Peta Pokok i-Think</h2>
+      <p>Kelaskan barangan berikut kepada Keperluan atau Kehendak.</p>
+
+      <div class="tree-container">
+        <div class="tree-root">Barangan</div>
+        <div class="tree-branches">
+          <div class="branch">
+            <h3>Keperluan</h3>
+            <div id="drop-keperluan" class="drop-zone" ondrop="drop(event)" ondragover="allowDrop(event)"></div>
+          </div>
+          <div class="branch">
+            <h3>Kehendak</h3>
+            <div id="drop-kehendak" class="drop-zone" ondrop="drop(event)" ondragover="allowDrop(event)"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="btn-container" id="draggable-items" style="margin-top: 20px;">
+        <div class="draggable" draggable="true" ondragstart="drag(event)" id="item1" data-type="keperluan">Makanan</div>
+        <div class="draggable" draggable="true" ondragstart="drag(event)" id="item2" data-type="keperluan">Air Mineral</div>
+        <div class="draggable" draggable="true" ondragstart="drag(event)" id="item3" data-type="keperluan">Pensel</div>
+        <div class="draggable" draggable="true" ondragstart="drag(event)" id="item4" data-type="keperluan">Buku Latihan</div>
+        <div class="draggable" draggable="true" ondragstart="drag(event)" id="item5" data-type="kehendak">Permainan</div>
+        <div class="draggable" draggable="true" ondragstart="drag(event)" id="item6" data-type="kehendak">Aiskrim</div>
+        <div class="draggable" draggable="true" ondragstart="drag(event)" id="item7" data-type="kehendak">Pelekat Kartun</div>
+        <div class="draggable" draggable="true" ondragstart="drag(event)" id="item8" data-type="kehendak">Keychain</div>
+      </div>
+
+      <div class="btn-container">
+        <button onclick="checkIThink()">Semak Jawapan</button>
+        <button class="back" onclick="goTo('map')">Kembali ke Peta</button>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: MISI 1 RUMAH -->
     <section class="screen" id="mission1">
       <h2>Misi 1: Rumah</h2>
-      <p>Kamu menerima wang saku sebanyak RM20. Apakah tindakan pertama yang bijak?</p>
-
-      <div class="choice-grid">
-        <button onclick="wrong()">Belanja semua wang</button>
-        <button onclick="correct('map')">Rancang perbelanjaan</button>
-        <button onclick="wrong()">Beli permainan dahulu</button>
+      <p>Ibu memberi kamu RM20 sebagai wang saku. Apakah langkah pertama yang paling bijak untuk dilakukan?</p>
+      <div class="item-grid">
+        <div class="item-card" onclick="wrongChoice('Fikirkan apa yang paling penting dahulu.')">
+          <h3>Terus beli mainan idaman</h3>
+        </div>
+        <div class="item-card" onclick="correctChoice('Bijak Wang', 'map')">
+          <h3>Rancang bajet harian</h3>
+        </div>
+        <div class="item-card" onclick="wrongChoice('Simpan sebahagian adalah bagus, tapi merancang lebih utama.')">
+          <h3>Simpan semua dalam tabung</h3>
+        </div>
       </div>
-
       <button class="back" onclick="goTo('map')">Kembali ke Peta</button>
     </section>
 
-    <!-- MISSION 2 -->
+    <!-- SLIDE 9: FEEDBACK BETUL -->
+    <section class="screen" id="feedback-correct">
+      <div style="font-size: 5rem;">🎉</div>
+      <h2>Tahniah! Pilihan Bijak</h2>
+      <p id="correct-msg"></p>
+      <p>Kamu mendapat lencana: <strong id="earned-badge"></strong></p>
+      <div class="btn-container">
+        <button id="next-btn">Teruskan</button>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: FEEDBACK CUBA LAGI -->
+    <section class="screen" id="feedback-wrong">
+      <div style="font-size: 5rem;">🤔</div>
+      <h2>Cuba Lagi</h2>
+      <p id="wrong-msg"></p>
+      <div class="btn-container">
+        <button onclick="goBackToMission()">Cuba Lagi</button>
+        <button class="back" onclick="goTo('map')">Kembali ke Peta</button>
+      </div>
+    </section>
+
+    <!-- SLIDE 11: MISI 2 KEDAI SARAPAN -->
     <section class="screen" id="mission2">
       <h2>Misi 2: Kedai Sarapan</h2>
-      <p>Pilih sarapan yang sesuai dan menjimatkan.</p>
-
+      <p>Pilih sarapan pagi yang mengenyangkan dan berpatutan.</p>
       <div class="item-grid">
-        <button onclick="buyItem(4, 'Nasi lemak + air mineral')">Nasi Lemak + Air — RM4</button>
-        <button onclick="buyItem(3, 'Roti + air mineral')">Roti + Air — RM3</button>
-        <button onclick="badSpending()">Aiskrim — RM4</button>
+        <div class="item-card" onclick="buyItem(3, 'Nasi Lemak', 'Pakar Bajet')">
+          <h3>Nasi Lemak - RM3</h3>
+        </div>
+        <div class="item-card" onclick="buyItem(2, 'Roti Canai', 'Pakar Bajet')">
+          <h3>Roti Canai - RM2</h3>
+        </div>
+        <div class="item-card" onclick="buyItem(1, 'Air Mineral', 'Pakar Bajet')">
+          <h3>Air Mineral - RM1</h3>
+        </div>
+        <div class="item-card" onclick="wrongChoice('Aiskrim bukan sarapan yang sihat dan ia adalah kehendak.')">
+          <h3>Aiskrim - RM4</h3>
+        </div>
       </div>
-
       <button class="back" onclick="goTo('map')">Kembali ke Peta</button>
     </section>
 
-    <!-- MISSION 3 -->
+    <!-- SLIDE 12: MISI 3 SEKOLAH -->
     <section class="screen" id="mission3">
       <h2>Misi 3: Sekolah</h2>
-      <p>Pilih barang yang paling membantu pembelajaran.</p>
-
+      <p>Kamu perlu memilih barang untuk aktiviti pembelajaran hari ini.</p>
       <div class="item-grid">
-        <button onclick="buyItem(1, 'Pensel')">Pensel — RM1</button>
-        <button onclick="buyItem(3, 'Buku latihan')">Buku Latihan — RM3</button>
-        <button onclick="badSpending()">Pelekat Kartun — RM2</button>
-        <button onclick="badSpending()">Mainan Kecil — RM5</button>
+        <div class="item-card" onclick="buyItem(1, 'Pensel', 'Pilihan Bijak')">
+          <h3>Pensel - RM1</h3>
+        </div>
+        <div class="item-card" onclick="buyItem(3, 'Buku Latihan', 'Pilihan Bijak')">
+          <h3>Buku Latihan - RM3</h3>
+        </div>
+        <div class="item-card" onclick="wrongChoice('Ini adalah kehendak, bukan keperluan sekolah.')">
+          <h3>Pelekat Kartun - RM2</h3>
+        </div>
+        <div class="item-card" onclick="wrongChoice('Tumpukan pada barang sekolah dahulu.')">
+          <h3>Mainan Kecil - RM5</h3>
+        </div>
       </div>
-
       <button class="back" onclick="goTo('map')">Kembali ke Peta</button>
     </section>
 
-    <!-- MISSION 4 -->
+    <!-- SLIDE 13: MISI 4 KANTIN -->
     <section class="screen" id="mission4">
       <h2>Misi 4: Kantin</h2>
-      <p>Pilih makanan yang sesuai. Cuba pastikan masih ada wang simpanan.</p>
-
+      <p>Waktu rehat! Pilih makanan tengah hari. Cuba simpan baki sekurang-kurangnya RM5.</p>
       <div class="item-grid">
-        <button onclick="buyItem(7, 'Nasi ayam + air kotak')">Nasi Ayam + Air — RM7</button>
-        <button onclick="buyItem(5, 'Mi goreng + air mineral')">Mi Goreng + Air — RM5</button>
-        <button onclick="badSpending()">Jajan + Air Kotak — RM5</button>
+        <div class="item-card" onclick="buyItem(5, 'Makan Tengah Hari Sihat', 'Keperluan Dahulu')">
+          <h3>Nasi + Lauk - RM5</h3>
+        </div>
+        <div class="item-card" onclick="buyItem(3, 'Mee Goreng', 'Keperluan Dahulu')">
+          <h3>Mee Goreng - RM3</h3>
+        </div>
+        <div class="item-card" onclick="wrongChoice('Jajan tidak menyihatkan dan membazir wang.')">
+          <h3>Jajan & Air Manis - RM6</h3>
+        </div>
       </div>
-
       <button class="back" onclick="goTo('map')">Kembali ke Peta</button>
     </section>
 
-    <!-- MISSION 5 -->
+    <!-- SLIDE 14: MISI 5 KEDAI ALAT TULIS -->
     <section class="screen" id="mission5">
       <h2>Misi 5: Kedai Alat Tulis</h2>
-      <p>Pilih alat tulis yang berguna dan masih dalam bajet.</p>
-
+      <p>Bandingkan harga dan pilih yang paling berbaloi.</p>
       <div class="item-grid">
-        <button onclick="buyItem(2, 'Pensel + pemadam')">Pensel + Pemadam — RM2</button>
-        <button onclick="buyItem(4, 'Buku nota + pensel')">Buku Nota + Pensel — RM4</button>
-        <button onclick="badSpending()">Pensel Mekanikal Mahal — RM4</button>
+        <div class="item-card" onclick="buyItem(1, 'Pensel Biasa', 'Simpanan Hebat')">
+          <h3>Pensel Biasa - RM1</h3>
+        </div>
+        <div class="item-card" onclick="wrongChoice('Terlalu mahal untuk sebatang pensel.')">
+          <h3>Pensel Mekanikal - RM4</h3>
+        </div>
+        <div class="item-card" onclick="buyItem(1, 'Pemadam', 'Simpanan Hebat')">
+          <h3>Pemadam - RM1</h3>
+        </div>
+        <div class="item-card" onclick="buyItem(3, 'Buku Nota', 'Simpanan Hebat')">
+          <h3>Buku Nota - RM3</h3>
+        </div>
       </div>
-
       <button class="back" onclick="goTo('map')">Kembali ke Peta</button>
     </section>
 
-    <!-- MISSION 6 -->
+    <!-- SLIDE 15: MISI 6 TAMAN PERMAINAN -->
     <section class="screen" id="mission6">
       <h2>Misi 6: Taman Permainan</h2>
-      <p>Kawan mengajak kamu membeli mainan. Apa keputusan paling bijak?</p>
-
-      <div class="choice-grid">
-        <button onclick="wrong()">Beli mainan walaupun wang hampir habis</button>
-        <button onclick="correct('complete')">Simpan sebahagian wang</button>
-        <button onclick="wrong()">Pinjam wang kawan</button>
+      <p>Selepas sekolah, kawan mengajak kamu beli mainan baru. Apa tindakan kamu?</p>
+      <div class="item-grid">
+        <div class="item-card" onclick="wrongChoice('Baki wang kamu terhad. Gunakan untuk perkara lebih penting.')">
+          <h3>Beli mainan tersebut</h3>
+        </div>
+        <div class="item-card" onclick="correctChoice('Misi Selesai', 'kbat')">
+          <h3>Simpan baki wang</h3>
+        </div>
+        <div class="item-card" onclick="wrongChoice('Jangan meminjam wang untuk perkara kehendak.')">
+          <h3>Pinjam wang kawan</h3>
+        </div>
       </div>
-
       <button class="back" onclick="goTo('map')">Kembali ke Peta</button>
     </section>
 
-    <!-- FEEDBACK -->
-    <section class="screen" id="feedback">
-      <h2 id="feedbackTitle"></h2>
-      <p id="feedbackText"></p>
-      <button onclick="goTo('map')">Kembali ke Peta</button>
-    </section>
-
-    <!-- COMPLETE -->
-    <section class="screen" id="complete">
-      <div class="hero-card">
-        <h1>Misi Selesai!</h1>
-        <p>Tahniah! Kamu berjaya membantu avatar menjadi pengguna wang yang bijak.</p>
-        <h2>Lencana: Bijak Wang</h2>
-        <p>Baki akhir: RM<span id="finalBalance"></span></p>
-        <button onclick="restart()">Main Semula</button>
+    <!-- SLIDE 16: CABARAN KBAT -->
+    <section class="screen" id="kbat">
+      <h2>Cabaran KBAT: Rancang Bajet RM20</h2>
+      <p>Masukkan amaun perbelanjaan kamu (Total mesti RM20).</p>
+      <div style="text-align: left; width: 100%; max-width: 400px; margin: 0 auto;">
+        <label>Sarapan: RM</label><input type="number" id="kbat-sarapan" value="0"><br>
+        <label>Kantin: RM</label><input type="number" id="kbat-kantin" value="0"><br>
+        <label>Alat Tulis: RM</label><input type="number" id="kbat-alat-tulis" value="0"><br>
+        <label>Kehendak: RM</label><input type="number" id="kbat-kehendak" value="0"><br>
+        <label>Simpanan: RM</label><input type="number" id="kbat-simpanan" value="0"><br>
+        <p><strong>Jumlah: RM<span id="kbat-total">0</span></strong></p>
+      </div>
+      <div class="btn-container">
+        <button onclick="checkKBAT()">Semak Bajet</button>
+        <button class="back" onclick="goTo('map')">Kembali ke Peta</button>
       </div>
     </section>
 
-  </main>
+    <!-- SLIDE 17: HUBUNGAN 6C -->
+    <section class="screen" id="6c">
+      <h2>Hubungan 6C</h2>
+      <div class="item-grid" style="font-size: 1rem;">
+        <div class="item-card"><strong>Communication:</strong> Berkongsi idea pengurusan wang.</div>
+        <div class="item-card"><strong>Creativity:</strong> Merancang bajet secara kreatif.</div>
+        <div class="item-card"><strong>Critical Thinking:</strong> Membuat keputusan pembelian.</div>
+        <div class="item-card"><strong>Character:</strong> Nilai berjimat-cermat.</div>
+        <div class="item-card"><strong>Citizenship:</strong> Pengguna yang bijak dan bertanggungjawab.</div>
+        <div class="item-card"><strong>Collaboration:</strong> Membantu rakan memahami nilai wang.</div>
+      </div>
+      <div class="btn-container">
+        <button onclick="goTo('ethics')">Teruskan</button>
+      </div>
+    </section>
+
+    <!-- SLIDE 18: ETHICAL TECHNOLOGY USE -->
+    <section class="screen" id="ethics">
+      <h2>Penggunaan Teknologi Secara Beretika</h2>
+      <ul style="text-align: left; font-size: 1.1rem;">
+        <li><strong>Canva AI:</strong> Digunakan untuk menjana elemen visual yang original.</li>
+        <li><strong>Visual Original:</strong> Tiada penggunaan logo atau karakter berhak cipta.</li>
+        <li><strong>Audio:</strong> Menggunakan kesan bunyi bebas royalti (placeholder).</li>
+        <li><strong>Tanggungjawab:</strong> Pembelajaran digital yang selamat dan berintegriti.</li>
+      </ul>
+      <div class="btn-container">
+        <button onclick="goTo('reflection')">Teruskan</button>
+      </div>
+    </section>
+
+    <!-- SLIDE 19: REFLEKSI MURID -->
+    <section class="screen" id="reflection">
+      <h2>Refleksi Murid</h2>
+      <p>Apa yang saya pelajari hari ini?</p>
+      <div class="btn-container">
+        <button onclick="reflect('ya')">Saya faham cara urus wang (Ya)</button>
+        <button onclick="reflect('tidak')">Masih tidak pasti</button>
+        <button onclick="reflect('cuba')">Perlu cuba lagi</button>
+      </div>
+      <p id="reflection-msg"></p>
+      <div class="btn-container">
+        <button id="final-btn" style="display:none;" onclick="goTo('teacher_guide')">Teruskan</button>
+      </div>
+    </section>
+
+    <!-- SLIDE 20: PANDUAN GURU -->
+    <section class="screen" id="teacher_guide">
+      <h2>Panduan Guru</h2>
+      <div style="text-align: left; font-size: 1rem;">
+        <p><strong>Sasaran:</strong> Murid Tahap 2 (Tahun 4, 5, 6).</p>
+        <p><strong>Strategi:</strong> Pembelajaran berasaskan permainan (Gamification).</p>
+        <p><strong>Teknologi:</strong> Canva Interactive, HTML/JS Simulation.</p>
+        <p><strong>Pentaksiran:</strong> Senarai semak baki wang dan lencana yang dikumpul.</p>
+      </div>
+      <div class="btn-container">
+        <button onclick="goTo('complete')">Tamat Misi</button>
+      </div>
+    </section>
+
+    <!-- SLIDE 21: MISSION COMPLETE -->
+    <section class="screen" id="complete">
+      <div class="certificate">
+        <h1>Sijil Tamat Misi</h1>
+        <h2>Tahniah, <span id="cert-name"></span>!</h2>
+        <p>Anda telah diiktiraf sebagai</p>
+        <h1 style="color: var(--teal-green);">Pakar Bijak Wang</h1>
+        <p>Baki Akhir: RM<span id="final-balance"></span></p>
+        <div class="badge-container" id="earned-badges-display">
+          <!-- Badges will be shown here -->
+        </div>
+      </div>
+      <div class="btn-container">
+        <button onclick="location.reload()">Main Semula</button>
+      </div>
+    </section>
+
+  </div>
 
   <script src="script.js"></script>
 </body>
