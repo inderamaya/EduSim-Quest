@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduSim Quest: Misi Bijak Wang</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <main class="app">
+
+    <!-- SCREEN 1: COVER -->
+    <section class="screen active" id="cover">
+      <div class="hero-card">
+        <h1>EduSim Quest</h1>
+        <h2>Misi Bijak Wang</h2>
+        <p>Bantu avatar mengurus RM20 untuk satu hari persekolahan.</p>
+        <button onclick="goTo('avatar')">Mula Misi</button>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: AVATAR -->
+    <section class="screen" id="avatar">
+      <h2>Pilih Avatar Kamu</h2>
+      <div class="avatar-grid">
+        <button onclick="selectAvatar('Aiman')">Aiman</button>
+        <button onclick="selectAvatar('Sara')">Sara</button>
+        <button onclick="selectAvatar('Danish')">Danish</button>
+      </div>
+      <button class="back" onclick="goTo('cover')">Kembali</button>
+    </section>
+
+    <!-- SCREEN 3: MAP -->
+    <section class="screen" id="map">
+      <h2>Peta Misi</h2>
+      <p id="avatarName"></p>
+      <div class="money-box">Baki Wang: <strong>RM<span id="balance">20</span></strong></div>
+
+      <div class="mission-grid">
+        <button onclick="goTo('mission1')">🏠 Rumah</button>
+        <button onclick="goTo('mission2')">🍞 Kedai Sarapan</button>
+        <button onclick="goTo('mission3')">🏫 Sekolah</button>
+        <button onclick="goTo('mission4')">🍱 Kantin</button>
+        <button onclick="goTo('mission5')">✏️ Kedai Alat Tulis</button>
+        <button onclick="goTo('mission6')">🎮 Taman Permainan</button>
+      </div>
+    </section>
+
+    <!-- MISSION 1 -->
+    <section class="screen" id="mission1">
+      <h2>Misi 1: Rumah</h2>
+      <p>Kamu menerima wang saku sebanyak RM20. Apakah tindakan pertama yang bijak?</p>
+
+      <div class="choice-grid">
+        <button onclick="wrong()">Belanja semua wang</button>
+        <button onclick="correct('map')">Rancang perbelanjaan</button>
+        <button onclick="wrong()">Beli permainan dahulu</button>
+      </div>
+
+      <button class="back" onclick="goTo('map')">Kembali ke Peta</button>
+    </section>
+
+    <!-- MISSION 2 -->
+    <section class="screen" id="mission2">
+      <h2>Misi 2: Kedai Sarapan</h2>
+      <p>Pilih sarapan yang sesuai dan menjimatkan.</p>
+
+      <div class="item-grid">
+        <button onclick="buyItem(4, 'Nasi lemak + air mineral')">Nasi Lemak + Air — RM4</button>
+        <button onclick="buyItem(3, 'Roti + air mineral')">Roti + Air — RM3</button>
+        <button onclick="badSpending()">Aiskrim — RM4</button>
+      </div>
+
+      <button class="back" onclick="goTo('map')">Kembali ke Peta</button>
+    </section>
+
+    <!-- MISSION 3 -->
+    <section class="screen" id="mission3">
+      <h2>Misi 3: Sekolah</h2>
+      <p>Pilih barang yang paling membantu pembelajaran.</p>
+
+      <div class="item-grid">
+        <button onclick="buyItem(1, 'Pensel')">Pensel — RM1</button>
+        <button onclick="buyItem(3, 'Buku latihan')">Buku Latihan — RM3</button>
+        <button onclick="badSpending()">Pelekat Kartun — RM2</button>
+        <button onclick="badSpending()">Mainan Kecil — RM5</button>
+      </div>
+
+      <button class="back" onclick="goTo('map')">Kembali ke Peta</button>
+    </section>
+
+    <!-- MISSION 4 -->
+    <section class="screen" id="mission4">
+      <h2>Misi 4: Kantin</h2>
+      <p>Pilih makanan yang sesuai. Cuba pastikan masih ada wang simpanan.</p>
+
+      <div class="item-grid">
+        <button onclick="buyItem(7, 'Nasi ayam + air kotak')">Nasi Ayam + Air — RM7</button>
+        <button onclick="buyItem(5, 'Mi goreng + air mineral')">Mi Goreng + Air — RM5</button>
+        <button onclick="badSpending()">Jajan + Air Kotak — RM5</button>
+      </div>
+
+      <button class="back" onclick="goTo('map')">Kembali ke Peta</button>
+    </section>
+
+    <!-- MISSION 5 -->
+    <section class="screen" id="mission5">
+      <h2>Misi 5: Kedai Alat Tulis</h2>
+      <p>Pilih alat tulis yang berguna dan masih dalam bajet.</p>
+
+      <div class="item-grid">
+        <button onclick="buyItem(2, 'Pensel + pemadam')">Pensel + Pemadam — RM2</button>
+        <button onclick="buyItem(4, 'Buku nota + pensel')">Buku Nota + Pensel — RM4</button>
+        <button onclick="badSpending()">Pensel Mekanikal Mahal — RM4</button>
+      </div>
+
+      <button class="back" onclick="goTo('map')">Kembali ke Peta</button>
+    </section>
+
+    <!-- MISSION 6 -->
+    <section class="screen" id="mission6">
+      <h2>Misi 6: Taman Permainan</h2>
+      <p>Kawan mengajak kamu membeli mainan. Apa keputusan paling bijak?</p>
+
+      <div class="choice-grid">
+        <button onclick="wrong()">Beli mainan walaupun wang hampir habis</button>
+        <button onclick="correct('complete')">Simpan sebahagian wang</button>
+        <button onclick="wrong()">Pinjam wang kawan</button>
+      </div>
+
+      <button class="back" onclick="goTo('map')">Kembali ke Peta</button>
+    </section>
+
+    <!-- FEEDBACK -->
+    <section class="screen" id="feedback">
+      <h2 id="feedbackTitle"></h2>
+      <p id="feedbackText"></p>
+      <button onclick="goTo('map')">Kembali ke Peta</button>
+    </section>
+
+    <!-- COMPLETE -->
+    <section class="screen" id="complete">
+      <div class="hero-card">
+        <h1>Misi Selesai!</h1>
+        <p>Tahniah! Kamu berjaya membantu avatar menjadi pengguna wang yang bijak.</p>
+        <h2>Lencana: Bijak Wang</h2>
+        <p>Baki akhir: RM<span id="finalBalance"></span></p>
+        <button onclick="restart()">Main Semula</button>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
